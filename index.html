@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kasturi — Portfolio &amp; Aurora | Directory</title>
+<meta name="description" content="Backend architecture, infrastructure, and product design by Kasturi. Step into the portfolio, or into Aurora — an SEO-first SaaS platform for building websites fast.">
+<meta name="author" content="Kasturi">
+<link rel="canonical" href="https://tech.inspiraartsdesign.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kasturi — Portfolio &amp; Aurora">
+<meta property="og:description" content="Backend architecture, infrastructure, and product design by Kasturi. Explore the portfolio or step into Aurora, an SEO-first SaaS platform for building websites fast.">
+<meta property="og:site_name" content="Kasturi">
+<meta property="og:image" content="poster.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kasturi — Portfolio &amp; Aurora">
+<meta name="twitter:description" content="Backend architecture, infrastructure, and product design by Kasturi.">
+<meta name="twitter:image" content="poster.jpg">
+
+<meta name="theme-color" content="#07080c">
+<meta name="robots" content="index, follow">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080c'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%23c97a3d'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --void:#07080c;
+    --ember:#c97a3d;
+    --ember-soft:#e0a868;
+    --dawn-blue:#8abfde;
+    --dawn-pale:#eed6b0;
+    --parchment:#f4eee2;
+    --signal-emerald:#3fae7e;
+    --ink:#0b0c10;
+    --line:rgba(244,238,226,0.10);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--ember-soft); outline-offset:3px;}
+
+  /* ---------- HERO / VIDEO SKY ---------- */
+  .sky-hero{
+    position:relative;
+    height:min(90vh, 760px);
+    min-height:520px;
+    overflow:hidden;
+    isolation:isolate;
+    background:var(--void);
+  }
+
+  .sky-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 58%;
+  }
+
+  /* seam guard so the hero always blends cleanly into the solid black CTA section below */
+  .hero-floor-fade{
+    position:absolute; left:0; right:0; bottom:0; height:22%;
+    z-index:1; pointer-events:none;
+    background:linear-gradient(to bottom, transparent, var(--ink) 96%);
+  }
+
+  .hero-content{
+    position:relative; z-index:3;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+    padding:clamp(28px,5vw,56px) 24px 0;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:.32em;
+    color:var(--parchment);
+    opacity:.9;
+    text-shadow:0 1px 14px rgba(0,0,0,.6);
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-size:clamp(2.4rem,6vw,4.6rem);
+    line-height:1.04;
+    margin:18px 0 14px;
+    max-width:14ch;
+    text-shadow:0 2px 24px rgba(0,0,0,.55);
+  }
+  .subtitle{
+    font-size:clamp(.95rem,1.6vw,1.1rem);
+    color:var(--parchment);
+    opacity:.85;
+    max-width:46ch;
+    margin:0;
+    line-height:1.55;
+    text-shadow:0 1px 16px rgba(0,0,0,.6);
+  }
+
+  /* time / grade control, sits low in the hero */
+  .time-control{
+    position:relative; z-index:3;
+    margin-top:auto;
+    width:min(420px, 80%);
+    padding-bottom:9%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .time-readout{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--parchment);
+    opacity:.9;
+    text-shadow:0 1px 10px rgba(0,0,0,.6);
+  }
+  input[type=range]{
+    -webkit-appearance:none;
+    appearance:none;
+    width:100%;
+    height:2px;
+    background:linear-gradient(to right, var(--ember-soft), var(--dawn-blue));
+    border-radius:2px;
+    cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--parchment);
+    border:2px solid var(--ink);
+    box-shadow:0 0 14px rgba(244,238,226,.5);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--parchment);
+    border:2px solid var(--ink);
+    box-shadow:0 0 14px rgba(244,238,226,.5);
+  }
+  .time-labels{
+    display:flex; justify-content:space-between; width:100%;
+    font-family:'JetBrains Mono',monospace;
+    font-size:9px; letter-spacing:.14em; opacity:.6;
+    text-shadow:0 1px 8px rgba(0,0,0,.6);
+  }
+
+  /* ---------- CTA STACK ---------- */
+  .cta-stack{
+    position:relative;
+    background:var(--ink);
+    padding:clamp(48px,8vw,84px) 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  .stack-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.3em;
+    color:var(--parchment);
+    opacity:.5;
+    margin-bottom:8px;
+  }
+  .cta-card{
+    width:100%;
+    max-width:680px;
+    display:flex;
+    align-items:center;
+    gap:22px;
+    text-decoration:none;
+    padding:26px 28px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:linear-gradient(180deg, rgba(244,238,226,.02), transparent);
+    transition:border-color .25s ease, transform .25s ease, background .25s ease;
+  }
+  .cta-card:hover, .cta-card:focus-visible{
+    transform:translateY(-3px);
+    background:linear-gradient(180deg, rgba(244,238,226,.05), transparent);
+  }
+  .cta-card.portfolio:hover{ border-color:rgba(63,174,126,.55); }
+  .cta-card.aurora:hover{ border-color:rgba(224,168,104,.55); }
+
+  .cta-index{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    opacity:.4;
+    flex-shrink:0;
+    width:28px;
+  }
+  .cta-body{flex:1; min-width:0;}
+  .cta-body h2{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(1.4rem,3vw,1.9rem);
+    margin:0 0 6px;
+  }
+  .cta-body p{
+    margin:0 0 10px;
+    font-size:.95rem;
+    color:var(--parchment);
+    opacity:.7;
+    line-height:1.5;
+  }
+  .cta-domain{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.04em;
+    opacity:.55;
+  }
+  .cta-card.portfolio .cta-domain{ color:var(--signal-emerald); opacity:1; }
+  .cta-card.aurora .cta-domain{ color:var(--ember-soft); opacity:1; }
+
+  .cta-arrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:20px;
+    opacity:.4;
+    flex-shrink:0;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .cta-card:hover .cta-arrow{ transform:translateX(5px); opacity:1; }
+
+  footer{
+    text-align:center;
+    padding:26px 24px 34px;
+    background:var(--ink);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--parchment);
+    opacity:.4;
+  }
+
+  @media (max-width:560px){
+    .cta-card{ flex-wrap:wrap; gap:10px 16px; }
+    .cta-index{ width:auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .sky-video{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section class="sky-hero" id="skyHero">
+    <video
+      class="sky-video"
+      id="skyVideo"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="poster.jpg">
+      <source src="video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-floor-fade"></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">KASTURI</span>
+      <h1>Two places worth visiting.</h1>
+      <p class="subtitle">A backend architect's portfolio, and Aurora — an SEO-first SaaS platform built to launch sites fast.</p>
+    </div>
+
+    <div class="time-control">
+      <span class="time-readout" id="timeReadout">18:40 · DUSK</span>
+      <input type="range" id="timeSlider" min="0" max="100" value="4" aria-label="Drag to scrub the sky from dusk to night">
+      <div class="time-labels"><span>DUSK</span><span>TWILIGHT</span><span>NIGHTFALL</span><span>NIGHT</span></div>
+    </div>
+  </section>
+
+  <section class="cta-stack">
+    <span class="stack-label">CHOOSE A DIRECTION</span>
+
+    <a class="cta-card portfolio" href="https://tech.inspiraartsdesign.com/" target="_blank" rel="noopener">
+      <span class="cta-index">01</span>
+      <span class="cta-body">
+        <h2>Portfolio</h2>
+        <p>Backend architecture, infrastructure work, and the occasional creative build.</p>
+        <span class="cta-domain">tech.inspiraartsdesign.com</span>
+      </span>
+      <span class="cta-arrow">→</span>
+    </a>
+
+    <a class="cta-card aurora" href="https://aurora.99228811.xyz/" target="_blank" rel="noopener">
+      <span class="cta-index">02</span>
+      <span class="cta-body">
+        <h2>Aurora Project</h2>
+        <p>An SEO-first SaaS platform for spinning up websites in minutes.</p>
+        <span class="cta-domain">aurora.99228811.xyz</span>
+      </span>
+      <span class="cta-arrow">→</span>
+    </a>
+  </section>
+
+  <footer>© 2026 Kasturi — built between deploys.</footer>
+</main>
+
+<script>
+  const video = document.getElementById('skyVideo');
+  const slider = document.getElementById('timeSlider');
+  const readout = document.getElementById('timeReadout');
+  let scrubbing = false;
+  let metaReady = false;
+
+  video.addEventListener('loadedmetadata', () => {
+    metaReady = true;
+    setFromValue(Number(slider.value));
+  });
+
+  function setFromValue(value){
+    const t = value / 100;
+
+    if (metaReady && isFinite(video.duration)) {
+      video.currentTime = t * video.duration;
+    }
+
+    const hour = 18 + t * 5; // 18:00 -> 23:00, flavour text only
+    const h = Math.floor(hour) % 24;
+    const m = Math.round((hour % 1) * 60);
+    const label = value < 25 ? 'DUSK' : value < 50 ? 'TWILIGHT' : value < 75 ? 'NIGHTFALL' : 'NIGHT';
+    readout.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ' · ' + label;
+  }
+
+  slider.addEventListener('input', e => {
+    if (!scrubbing) {
+      video.pause();
+      video.loop = false;
+      scrubbing = true;
+    }
+    setFromValue(Number(e.target.value));
+  });
+
+  setFromValue(Number(slider.value));
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    // autoplay can be blocked on some mobile browsers until a gesture occurs
+    video.play().catch(() => {
+      document.addEventListener('touchstart', () => video.play(), { once: true });
+      document.addEventListener('click', () => video.play(), { once: true });
+    });
+  }
+</script>
+
+</body>
+</html>
